@@ -1,0 +1,12 @@
+<template>
+    <lightning-card title="My Profile">
+        <lightning-combobox
+            label="Education"
+            placeholder="Select Education"
+            options={educationOptions}
+            value={selectedEducation}
+            multiple
+        ></lightning-combobox>
+        <lightning-button label="Save" onclick={handleSave}></lightning-button>
+    </lightning-card>
+</template>

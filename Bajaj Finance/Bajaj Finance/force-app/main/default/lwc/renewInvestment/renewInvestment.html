@@ -1,0 +1,61 @@
+<template>
+    <div class="custom-border">
+        <lightning-card title="Renew the Investment" icon-name="custom:custom14" class="centered-card .slds-card__header">
+           
+            <div class="slds-m-around_medium">
+                <!-- Terms -->
+                <lightning-input
+                    type="number"
+                    label="New Terms"
+                    value={terms}
+                    name="terms"
+                    onchange={handleInputChange}>
+                </lightning-input>
+
+                <!-- Interest Rate -->
+                <lightning-input
+                    type="number"
+                    label="New Interest Rate(%)"
+                    value={interestRate}
+                    name="interestRate"
+                    onchange={handleInputChange}>
+                </lightning-input>
+
+                <!-- Frequency -->
+                <lightning-combobox
+                    name="frequency"
+                    label="New Repayment Frequency"
+                    placeholder="Select Frequency"
+                    options={frequencyOptions}
+                    value={frequency}
+                    onchange={handleInputChange}>
+                </lightning-combobox>
+
+                <!-- First Installment Date -->
+                <lightning-input
+                    type="date"
+                    label="Revised First Installment Date"
+                    value={firstInstallmentDate}
+                    name="firstInstallmentDate"
+                    onchange={handleInputChange}>
+                </lightning-input>
+            </div>
+
+            <!-- Button Section -->
+            <div class="button-container slds-m-around_medium">
+                <lightning-button
+                    class="custom-button"
+                    variant="brand"
+                    label="Save"
+                    onclick={handleSave}>
+                </lightning-button>
+                <lightning-button
+                    variant="neutral"
+                    class="custom-button"
+                    label="Cancel"
+                    onclick={closeAction}>
+                </lightning-button>
+            </div>
+        </lightning-card>
+    </div>
+</template>

@@ -1,0 +1,43 @@
+<template>
+    <!-- learn standard events -->
+    <lightning-card title="onchange Event" icon-name="custom:custom63">
+        <div class="slds-p-horizontal_medium">
+            <lightning-input
+                label="Enter your name"
+                value={name}
+                onchange={handleNameChange}
+            ></lightning-input>
+
+            <lightning-input
+                label="Enter your email"
+                value={email}
+                onchange={handleEmailChange}
+            ></lightning-input>
+
+            <p class="slds-m-top_medium">Name: {name}</p>
+            <p>Email: {email}</p>
+        </div>
+    </lightning-card>
+    <lightning-card title="onmouseover/onmouseout Event" icon-name="custom:custom63">
+        <div class="slds-p-horizontal_medium">
+            <div
+                class="slds-box slds-box_xx-large slds-m-bottom_medium"
+                onmouseover={handleMouseOver}
+                onmouseout={handleMouseOut}
+                style="background-color: {boxColor}; padding: 20px; text-align: center;"
+            >
+                Hover over this box!
+            </div>
+            <p>{message}</p>
+        </div>
+    </lightning-card>
+    <lightning-card title="onkeydown Event" icon-name="custom:custom63">
+        <div class="slds-p-horizontal_medium">
+            <lightning-input
+                label="Type something"
+                onkeydown={handleKeyDown}
+            ></lightning-input>
+            <p class="slds-m-top_medium">You typed: {typedText}</p>
+        </div>
+    </lightning-card>
+</template>

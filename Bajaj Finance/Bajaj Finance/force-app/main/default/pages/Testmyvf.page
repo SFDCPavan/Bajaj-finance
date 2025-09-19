@@ -1,0 +1,20 @@
+<apex:page renderAs="PDF"  >
+    <head>
+        <style>
+    		@page { 
+            	size: 8.5in 14in;
+            } 
+            
+            .footer{
+            
+            }
+		</style>
+        
+        
+        
+    </head>
+    
+    <p><strong>  &nbsp; Heyy guys , <br/>I am Rahul</strong>
+       
+    </p>
+</apex:page>

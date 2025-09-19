@@ -1,0 +1,97 @@
+<apex:page >
+    <html>
+        <head>
+            <style>
+                /* Style for the modal background */
+                .modal {
+                    display: none; /* Hidden by default */
+                    position: fixed; /* Stay in place */
+                    z-index: 1; /* Sit on top */
+                    left: 0;
+                    top: 0;
+                    width: 100%; /* Full width */
+                    height: 100%; /* Full height */
+                    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+                }
+
+                /* Modal content */
+                .modal-content {
+                    background-color: #fefefe;
+                    margin: 15% auto;
+                    padding: 20px;
+                    border: 1px solid #888;
+                    width: 300px; /* Initial smaller size */
+                    transition: all 0.3s ease-in-out; /* Smooth transition for expand */
+                }
+
+                /* Style for the expand button inside the modal */
+                .expand-btn {
+                    cursor: pointer;
+                    padding: 5px 10px;
+                    background-color: #4CAF50;
+                    color: white;
+                    border: none;
+                    font-size: 16px;
+                }
+
+                /* Expanded size */
+                .expanded {
+                    width: 80%; /* Expanded width */
+                    height: 70%; /* Expanded height */
+                }
+            </style>
+        </head>
+
+        <body>
+            <!-- Trigger/Open The Modal Button -->
+            <button id="myBtn">Open Modal</button>
+
+            <!-- The Modal -->
+            <div id="myModal" class="modal">
+                <!-- Modal content -->
+                <div class="modal-content" id="modalContent">
+                    <span id="closeBtn" style="float:right; cursor:pointer;">&times;</span>
+                    <h2>Expandable Modal</h2>
+                    <p>This is a small modal. You can click on the "Expand" button to resize.</p>
+                    <button class="expand-btn" id="expandBtn">Expand</button>
+                </div>
+            </div>
+
+            <script>
+                // Get the modal, buttons, and close button
+                var modal = document.getElementById("myModal");
+                var btn = document.getElementById("myBtn");
+                var closeBtn = document.getElementById("closeBtn");
+                var expandBtn = document.getElementById("expandBtn");
+                var modalContent = document.getElementById("modalContent");
+
+                // Open the modal
+                btn.onclick = function() {
+                    modal.style.display = "block";
+                }
+
+                // Close the modal
+                closeBtn.onclick = function() {
+                    modal.style.display = "none";
+                }
+
+                // Expand the modal
+                expandBtn.onclick = function() {
+                    modalContent.classList.toggle("expanded");
+                    if (modalContent.classList.contains("expanded")) {
+                        expandBtn.innerText = "Collapse"; // Change button text when expanded
+                    } else {
+                        expandBtn.innerText = "Expand"; // Change button text back
+                    }
+                }
+
+                // Close the modal if the user clicks anywhere outside of the modal content
+                window.onclick = function(event) {
+                    if (event.target == modal) {
+                        modal.style.display = "none";
+                    }
+                }
+            </script>
+        </body>
+    </html>
+</apex:page>

@@ -1,0 +1,11 @@
+/* Keep styling clean and simple */
+:host {
+    display: block;
+    padding: 0.5rem;
+}
+
+p {
+    color: red;
+    font-weight: 500;
+    text-align: center;
+}

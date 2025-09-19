@@ -1,0 +1,36 @@
+<apex:page controller="RenewController">
+    <apex:form >
+        <!-- Display any messages like success or error -->
+        <apex:pageMessages />
+
+        <h2>Renew the Investment</h2>
+
+        <!-- Display the Contract fields -->
+        <apex:pageblock title="Renew Details">
+            <apex:pageblocksection columns="2">
+                <!-- Terms field -->
+                <apex:inputField value="{!contract.Terms__c}" label="Terms (Years)" />
+
+                <!-- Frequency field -->
+                <apex:inputField value="{!contract.Frequency__c}" label="Payment Frequency" />
+                
+                <!-- First Payment Date -->
+                <apex:inputField value="{!contract.First_Payment_Date__c}" label="First Payment Date" />
+                
+                <!-- Interest Rate -->
+                <apex:inputField value="{!contract.Interest_Rate__c}" label="Interest Rate (%)" />
+                
+                <!-- Time Counting Method -->
+                <apex:inputField value="{!contract.Time_Counting_Method__c}" label="Time Counting Method" />
+            </apex:pageblocksection>
+
+            <!-- Save button -->
+            <apex:commandButton value="Save" action="{!saveRenewal}" rerender="resultPanel" />
+        </apex:pageblock>
+
+        <!-- Panel for displaying the result (confirmation or error messages) -->
+        <apex:outputPanel id="resultPanel">
+            <apex:outputText value="Investment Renewed successfully!" rendered="{!NOT(ISBLANK(contract.Frequency__c))}" style="color:green;" />
+        </apex:outputPanel>
+    </apex:form>
+</apex:page>

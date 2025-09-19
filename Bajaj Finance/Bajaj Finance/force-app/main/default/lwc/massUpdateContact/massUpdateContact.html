@@ -1,0 +1,49 @@
+<template>
+    <!-- Button to open the modal -->
+    <lightning-button label="Mass Update Contacts" onclick={openModal}></lightning-button>
+
+    <!-- Modal Popup for Editing Contacts -->
+    <template if:true={isModalOpen}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+
+                <!-- Modal/Popup Header -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 class="slds-text-heading_medium">Update Contacts</h2>
+                </header>
+
+                <!-- Modal Body: Displaying contacts in editable form -->
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-record-edit-form
+                        object-api-name="Contact"
+                        onsuccess={handleSaveSuccess}>
+                        <template for:each={contacts} for:item="contact">
+                            <div key={contact.Id}>
+                                <lightning-input label="First Name" value={contact.FirstName}
+                                    onchange={handleFieldChange} data-id={contact.Id} data-field="FirstName"></lightning-input>
+                                <lightning-input label="Last Name" value={contact.LastName}
+                                    onchange={handleFieldChange} data-id={contact.Id} data-field="LastName"></lightning-input>
+                                <lightning-input label="Email" value={contact.Email}
+                                    onchange={handleFieldChange} data-id={contact.Id} data-field="Email"></lightning-input>
+                            </div>
+                        </template>
+                    </lightning-record-edit-form>
+                </div>
+
+                <!-- Modal Footer with Save Button -->
+                <footer class="slds-modal__footer">
+                    <lightning-button variant="neutral" label="Cancel" onclick={closeModal}></lightning-button>
+                    <lightning-button variant="brand" label="Save" onclick={handleSave}></lightning-button>
+                </footer>
+            </div>
+        </section>
+
+        <!-- Modal Backdrop -->
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

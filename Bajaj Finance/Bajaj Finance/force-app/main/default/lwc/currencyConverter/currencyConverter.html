@@ -1,0 +1,10 @@
+<template>
+    <lightning-card title="Currency Converter">
+        <template if:true={convertedAmount}>
+            <p>Converted Amount (USD): {convertedAmount}</p>
+        </template>
+        <template if:false={convertedAmount}>
+            <p>Loading conversion...</p>
+        </template>
+    </lightning-card>
+</template>

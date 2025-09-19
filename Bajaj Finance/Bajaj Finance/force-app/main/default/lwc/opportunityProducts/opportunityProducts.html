@@ -1,0 +1,18 @@
+<template>
+    <lightning-card title="Products">
+        <template if:true={products.data}>
+            <template if:true={products.data.length}>
+                <ul>
+                    <template for:each={products.data} for:item="prod">
+                        <li key={prod.Id}>
+                            {prod.PricebookEntry.Name} - Qty: {prod.Quantity} - Price: {prod.TotalPrice}
+                        </li>
+                    </template>
+                </ul>
+            </template>
+            <template if:false={products.data.length}>
+                <p>No Products found</p>
+            </template>
+        </template>
+    </lightning-card>
+</template>

@@ -1,0 +1,6 @@
+<template>
+    <lightning-card title="Get Weather">
+        <lightning-input label="Enter City" value={city} onchange={handleCityChange}></lightning-input>
+        <lightning-button label="Fetch Weather" onclick={fetchWeather}></lightning-button>
+    </lightning-card>
+</template>

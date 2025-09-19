@@ -1,0 +1,28 @@
+.custom-container{
+	color : black;
+}
+
+
+.button-container {
+    display: flex;                 
+    justify-content: center;         /* Center buttons horizontally */
+    align-items: center;             /* Center buttons vertically (if needed) */
+    gap: 5px;  
+    color: blueviolet;                     /* Space between the buttons */
+    margin-top: 5px;               /* Optional: margin from the top */
+}
+
+.custom-button {
+    height: 35px;                     /* Adjust height */
+    width: 90px;                     /* Adjust width */
+    font-size: 18px;                   /* Adjust font size if necessary */
+    padding: 0;                       /* Remove default padding if needed */
+}
+
+.centered-card .slds-card__header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 1.25rem;
+}

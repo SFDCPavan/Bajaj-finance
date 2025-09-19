@@ -1,0 +1,22 @@
+<template>
+    <table>
+        <thead>
+            <tr>
+                <template for:each={accounts} for:item="account">
+                    <th key={account.Id}>{account.Name}</th>
+                </template>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <template for:each={accounts} for:item="account">
+                    <td key={account.Id}>
+                        <template for:each={account.Contacts} for:item="contact">
+                            <div key={contact.Id}>{contact.Email}</div>
+                        </template>
+                    </td>
+                </template>
+            </tr>
+        </tbody>
+    </table>
+</template>

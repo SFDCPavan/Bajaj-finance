@@ -1,0 +1,18 @@
+<template>
+    <lightning-card title="Accounts List" icon-name="standard:account">
+        <!-- Data Available -->
+        <template if:true={accounts.data}>
+            <lightning-datatable
+                key-field="Id"
+                data={accounts.data}
+                columns={columns}
+                hide-checkbox-column="true">
+            </lightning-datatable>
+        </template>
+
+        <!-- Error State -->
+        <template if:true={accounts.error}>
+            <p>Error loading accounts: {accounts.error}</p>
+        </template>
+    </lightning-card>
+</template>
